@@ -2,7 +2,7 @@ Baby Time
 A calm, low-stimulation web toy for babies and toddlers — built by a dad for his own kids.
 Play it: https://blakewickers.github.io/baby-time/
 
-60-second demo: [paste unlisted YouTube link here]
+60-second demo: https://youtube.com/shorts/vUhaTCzhvqw?is=zXpRFdfqVRKY6Cy4
 
 •  Bubbles that pop with soft pentatonic notes, over gentle ambient sound
 •  Colour wheel — triple-tap the sun (top-left); the sky changes to the colour it lands on
