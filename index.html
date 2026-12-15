@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <title>Baby Time</title>
+        <style>
+            body {
+                overflow: hidden;
+                margin: 0;
+                touch-action: none;
+                user-select: none;
+                -webkit-user-select: none;
+                -webkit-touch-callout: none;
+            }
+            .scene {
+                position: fixed;
+                inset: 0;
+                z-index: -1;
+                overflow: hidden;
+                background: linear-gradient(#aee3ff, #e8f7ff);
+            }
+            .sun {
+                position: absolute;
+                top: 40px;
+                left: 40px;
+                width: 90px;
+                height: 90px;
+                border-radius: 50%;
+                background: #ffd93d;
+                box-shadow: 0 0 40px rgba(255, 217, 61, 0.6);
+            }
+            .cloud {
+                position: absolute;
+                width: 110px;
+                height: 40px;
+                border-radius: 50px;
+                background: white;
+                opacity: 0.9;
+            }
+            .cloud1 {
+                top: 70px;
+                right: 60px;
+            }
+            .cloud2 {
+                top: 140px;
+                left: 120px;
+                width: 80px;
+                height: 30px;
+            }
+            .hill {
+                position: absolute;
+                width: 150%;
+                height: 45%;
+                border-radius: 50%;
+            }
+            .hill-back {
+                bottom: -28%;
+                left: -40%;
+                background: #8fd694;
+            }
+            .hill-front {
+                bottom: -32%;
+                right: -40%;
+                background: #5cb85c;
+            }
+            .tree {
+                position: absolute;
+                bottom: 5%;
+                text-align: center;
+            }
+            .tree1 {
+                left: 8%;
+            }
+            .tree2 {
+                right: 10%;
+                bottom: 7%;
+                transform: scale(0.8);
+            }
+            .canopy {
+                width: 100px;
+                height: 100px;
+                border-radius: 50%;
+                background: #3d9970;
+                border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
+            }
+            .trunk {
+                width: 16px;
+                height: 55px;
+                margin: -10px auto 0;
+                background: #8b5a2b;
+                border-radius: 4px;
+            }
+            .bubble {
+                display: block;
+                width: 100px;
+                height: 100px;
+                border: 0.5px black solid;
+                border-radius: 50%;
+                background-color: rgba(240, 140, 0, 0.5);
+                background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 40%),
+                    rgba(100, 180, 255, 0.35);
+                box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.6);
+                position: absolute;
+                left: 50%;
+                bottom: -120px;
+                animation:
+                    floatUp 20s linear forwards,
+                    sway 3s ease-in-out infinite alternate;
+                animation-composition: add;
+            }
+            .pop {
+                scale: 1.6;
+                opacity: 0;
+                transition:
+                    scale 0.3s ease-out,
+                    opacity 0.1s ease-out;
+            }
+            @keyframes floatUp {
+                from {
+                    transform: translateY(0);
+                }
+                to {
+                    transform: translateY(-110vh);
+                }
+            }
+            @keyframes sway {
+                from {
+                    transform: translateX(0);
+                }
+                to {
+                    transform: translateX(30px);
+                }
+            }
+
+            .wheel {
+                display: none;
+                border: 2px black solid;
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                width: 260px;
+                height: 260px;
+                margin: -130px 0 0 -130px;
+                border-radius: 50%;
+                background: conic-gradient(
+                    #ff6b6b 0deg 60deg,
+                    #ffd93d 60deg 120deg,
+                    #6bcb77 120deg 180deg,
+                    #4d96ff 180deg 240deg,
+                    #9b5de5 240deg 300deg,
+                    #f15bb5 300deg 360deg
+                );
+                transition: transform 3s cubic-bezier(0.15, 0.9, 0.25, 1);
+            }
+            .pointer {
+                display: none;
+                position: absolute;
+                left: 50%;
+                top: calc(50% - 150px);
+                margin-left: -12px;
+                width: 0;
+                height: 0;
+                border-left: 12px solid transparent;
+                border-right: 12px solid transparent;
+                border-top: 20px solid #333;
+            }
+            .mirror-icon {
+                position: absolute;
+                right: 24px;
+                bottom: 24px;
+                width: 24px;
+                height: 30px;
+                border: 5px solid #ffd93d;
+                border-radius: 10px;
+                background: linear-gradient(135deg, #dff3ff 0%, #aee3ff 45%, #ffffff 50%, #aee3ff 55%, #dff3ff 100%);
+            }
+            .mirror {
+                display: none;
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                width: 280px;
+                height: 380px;
+                margin: -190px 0 0 -140px;
+                object-fit: cover;
+                border: 8px solid #ffd93d;
+                border-radius: 24px;
+                transform: scaleX(-1);
+            }
+
+            .scene {
+                transition: filter 1.5s ease;
+            }
+            body.night .scene {
+                filter: brightness(0.7) saturate(0.5);
+                background: #242424;
+            }
+            body.night .sun {
+                background: linear-gradient(to bottom right, white, #242424);
+            }
+
+            body.night .scene {
+                background: #242424;
+                filter: brightness(0.7) saturate(0.5);
+            }
+
+            body.night .wheel,
+            body.night .pointer,
+            body.night .mirror,
+            body.night .bubble,
+            body.night .mirror-icon {
+                filter: brightness(0.7) saturate(0.5);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="scene">
+            <div class="sun"></div>
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            <div class="hill hill-back"></div>
+            <div class="hill hill-front"></div>
+            <div class="tree tree1">
+                <div class="canopy"></div>
+                <div class="trunk"></div>
+            </div>
+            <div class="tree tree2">
+                <div class="canopy"></div>
+                <div class="trunk"></div>
+            </div>
+        </div>
+
+        <div class="wheel"></div>
+        <div class="pointer"></div>
+        <div class="mirror-icon"></div>
+        <video class="mirror" autoplay playsinline></video>
+
+        <script>
+            let musicStarted = false;
+
+            let lastNote = -1;
+
+            function ambientNote() {
+                const notes = [261, 293, 329, 392, 440];
+                let idx;
+                do {
+                    idx = Math.floor(Math.random() * notes.length);
+                } while (idx === lastNote);
+                lastNote = idx;
+                const freq = notes[idx];
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = "sine";
+                osc.frequency.value = freq;
+
+                const now = audioCtx.currentTime;
+                gain.gain.setValueAtTime(0, now);
+                gain.gain.linearRampToValueAtTime(nightMode ? 0.03 : 0.06, now + 1.5);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 4);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 4);
+
+                setTimeout(ambientNote, 3000 + Math.random() * 2000);
+            }
+
+            document.body.addEventListener("click", function () {
+                audioCtx.resume();
+                if (!musicStarted) {
+                    musicStarted = true;
+                    ambientNote();
+                }
+            });
+
+            let count = 0;
+
+            function sleep(ms) {
+                return new Promise((resolve) => setTimeout(resolve, ms));
+            }
+
+            document.body.addEventListener("click", async function (e) {
+                if (!e.target.classList.contains("bubble")) return;
+                const b = e.target;
+                popSound();
+                b.classList.add("pop");
+                await sleep(300);
+                b.remove();
+                count--;
+            });
+
+            const audioCtx = new AudioContext();
+
+            function popSound() {
+                const notes = [523, 587, 659, 784, 880];
+                const startFreq = notes[Math.floor(Math.random() * notes.length)];
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(startFreq, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(startFreq * 0.7, audioCtx.currentTime + 0.12);
+
+                gain.gain.setValueAtTime(nightMode ? 0.15 : 0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.12);
+            }
+
+            function spinSound(landed) {
+                // ticks that slow down over the spin
+                let t = audioCtx.currentTime;
+                let gap = 0.05;
+                for (let i = 0; i < 14; i++) {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = "triangle";
+                    osc.frequency.value = 1000 - i * 30;
+                    gain.gain.setValueAtTime(nightMode ? 0.07 : 0.14, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.05);
+                    t += gap;
+                    gap *= 1.18;
+                }
+
+                // landing note, one pentatonic note per colour
+                const notes = [523, 587, 659, 784, 880, 1046];
+                const landAt = audioCtx.currentTime + 3;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = "sine";
+                osc.frequency.value = notes[landed];
+                gain.gain.setValueAtTime(0, landAt);
+                gain.gain.linearRampToValueAtTime(nightMode ? 0.1 : 0.2, landAt + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.001, landAt + 1);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(landAt);
+                osc.stop(landAt + 1);
+            }
+
+            let wheelMode = false;
+            let mirrorMode = false;
+            let nightMode = false;
+
+            function spawnBubble() {
+                if (count < 5 && wheelMode == false && mirrorMode == false) {
+                    function getRandomInt(min, max) {
+                        return Math.floor(Math.random() * (max - min + 1)) + min;
+                    }
+                    const size = getRandomInt(80, 120);
+                    const hue = Math.floor(Math.random() * 360);
+                    const b = document.createElement("div");
+                    b.classList.add("bubble");
+                    b.style.left = Math.random() * 80 + "%";
+                    b.style.height = size + "px";
+                    b.style.width = size + "px";
+                    b.style.setProperty("background-color", `hsla(${hue}, 70%, 65%, 0.5)`, "important");
+                    setTimeout(function () {
+                        if (b.isConnected) {
+                            popSound();
+                            b.remove();
+                            count--;
+                        }
+                    }, 20000);
+                    document.body.appendChild(b);
+                    count++;
+                }
+            }
+
+            setInterval(spawnBubble, 2000);
+
+            let rotation = 0;
+            const wheel = document.querySelector(".wheel");
+            const colors = ["#ff6b6b", "#ffd93d", "#6bcb77", "#4d96ff", "#9b5de5", "#f15bb5"];
+
+            wheel.addEventListener("click", function () {
+                rotation += 720 + Math.floor(Math.random() * 360);
+                wheel.style.transform = `rotate(${rotation}deg)`;
+
+                const landed = Math.floor(((360 - (rotation % 360)) % 360) / 60);
+                spinSound(landed);
+                setTimeout(function () {
+                    document.querySelector(".scene").style.background = colors[landed];
+                }, 3000);
+            });
+
+            let tapCount = 0;
+            let tapTimer;
+
+            document.body.addEventListener("click", function (e) {
+                if (e.clientX < 140 && e.clientY < 140) {
+                    tapCount++;
+                    clearTimeout(tapTimer);
+                    tapTimer = setTimeout(function () {
+                        tapCount = 0;
+                    }, 1000);
+
+                    if (tapCount === 3) {
+                        tapCount = 0;
+                        wheelMode = !wheelMode;
+
+                        const scene = document.querySelector(".scene");
+                        const pointer = document.querySelector(".pointer");
+
+                        wheel.style.display = wheelMode ? "block" : "none";
+                        pointer.style.display = wheelMode ? "block" : "none";
+
+                        if (wheelMode) {
+                            document.querySelectorAll(".bubble").forEach(function (b) {
+                                b.remove();
+                            });
+                            count = 0;
+                        } else {
+                            // CHANGED: clear inline colour, CSS picks day sky or night sky
+                            scene.style.background = "";
+                        }
+                    }
+                }
+            });
+
+            let mirrorStream = null;
+            let mirrorTaps = 0;
+            let mirrorTimer;
+
+            document.body.addEventListener("click", async function (e) {
+                if (e.clientX > window.innerWidth - 140 && e.clientY > window.innerHeight - 140) {
+                    mirrorTaps++;
+                    clearTimeout(mirrorTimer);
+                    mirrorTimer = setTimeout(function () {
+                        mirrorTaps = 0;
+                    }, 1000);
+
+                    if (mirrorTaps === 3) {
+                        mirrorTaps = 0;
+                        const mirror = document.querySelector(".mirror");
+
+                        if (mirrorStream) {
+                            mirrorStream.getTracks().forEach(function (t) {
+                                t.stop();
+                            });
+                            mirrorStream = null;
+                            mirrorMode = false;
+                            mirror.style.display = "none";
+                        } else {
+                            try {
+                                mirrorStream = await navigator.mediaDevices.getUserMedia({
+                                    video: { facingMode: "user" },
+                                });
+                                mirror.srcObject = mirrorStream;
+                                mirror.style.display = "block";
+                                mirrorMode = true;
+                                document.querySelectorAll(".bubble").forEach(function (b) {
+                                    b.remove();
+                                });
+                                count = 0;
+                            } catch (err) {
+                                mirrorMode = false;
+                            }
+                        }
+                    }
+                }
+            });
+
+            let nightTaps = 0;
+            let nightTimer;
+
+            document.body.addEventListener("click", function (e) {
+                if (e.clientX > window.innerWidth - 140 && e.clientY < 140) {
+                    nightTaps++;
+                    clearTimeout(nightTimer);
+                    nightTimer = setTimeout(function () {
+                        nightTaps = 0;
+                    }, 1000);
+
+                    if (nightTaps === 3) {
+                        nightTaps = 0;
+                        nightMode = !nightMode;
+                        document.body.classList.toggle("night", nightMode);
+                    }
+                }
+            });
+        </script>
+    </body>
+</html>
