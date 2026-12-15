@@ -215,9 +215,30 @@
             body.night .mirror-icon {
                 filter: brightness(0.7) saturate(0.5);
             }
+            .parent-tip {
+                position: absolute;
+                bottom: 70px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 82%;
+                max-width: 420px;
+                padding: 12px 16px;
+                border-radius: 16px;
+                background: rgba(255, 255, 255, 0.85);
+                color: #333;
+                font-family: sans-serif;
+                font-size: 14px;
+                text-align: center;
+                transition: opacity 1s ease;
+}
+          .parent-tip.hide {
+                opacity: 0;
+                pointer-events: none;
+}
         </style>
     </head>
     <body>
+        <div class="parent-tip">Parents: Add to Home Screen, then (on iPhone) triple-click the side button for Guided Access to lock Baby Time in, no swiping out. Triple-click to disable Guided Access. Triple-tap corners for wheel, mirror &amp; night mode.</div>
         <div class="scene">
             <div class="sun"></div>
             <div class="cloud cloud1"></div>
@@ -494,6 +515,14 @@
                     }
                 }
             });
+            const tip = document.querySelector(".parent-tip");
+            if (localStorage.getItem("babyTimeTipSeen")) {
+                tip.classList.add("hide");
+            } else {
+                localStorage.setItem("babyTimeTipSeen", "yes");
+                setTimeout(function () { tip.classList.add("hide"); }, 15000);
+                tip.addEventListener("click", function () { tip.classList.add("hide"); });
+            }
         </script>
     </body>
 </html>
