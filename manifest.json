@@ -1,0 +1,8 @@
+{
+  "name": "Baby Time",
+  "short_name": "Baby Time",
+  "start_url": ".",
+  "display": "fullscreen",
+  "background_color": "#aee3ff",
+  "theme_color": "#aee3ff"
+}
